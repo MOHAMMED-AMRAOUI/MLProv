@@ -9,11 +9,53 @@ Upstream projects
   DfAnalyzer       https://hpcdb.github.io/armful/dfanalyzer.html
   dfa-lib-python   https://gitlab.com/viniciusscampos/dfa-lib-python
 
-The license for dfa-lib-python is included in dfa-lib-python/LICENSE.md.
-The upstream components retain their respective notices. This distribution
-does not specify a separate license for the original MLProv code.
+  DfAnalyzer's upstream MIT notice, copyright 2019 Federal University of
+  Rio de Janeiro (UFRJ), is reproduced in DfAnalyzer/LICENSE-DfAnalyzer.txt.
+  Source: https://github.com/UFFeScience/DfAnalyzer/blob/123c4b3988ef2fb86b49a247b8431dc94a89eded/LICENSE
+  The Python client carries the BSD 3-Clause notice of Vinícius Campos
+  (2017), reproduced in dfa-lib-python/LICENSE.md.
+
+Web interface and Java distribution
+  The DfAnalyzer viewer includes Metronic 4.7.5 by KeenThemes. The template
+  identifies its origin in src/main/resources/templates/layout/MainLayout.html
+  under DfAnalyzer/. The executable JAR also contains the template and its
+  assets. The publisher's standard terms restrict public source redistribution.
+  A separate permission covering this repository has not been verified.
+  https://devs.keenthemes.com/faqs
+
+  Simple Line Icons includes GraphicBurger's terms in the layout/plugins/
+  simple-line-icons/License.txt resource. They permit inclusion in applications
+  and restrict offering the resource files on their own.
+  https://graphicburger.com/license/
+
+  DfAnalyzer/WEB-NOTICES.txt reproduces notices for selected viewer libraries
+  and fonts. Other notices remain in the plugin directories and nested Java
+  archives. DfAnalyzer-1.0.jar bundles 47 dependency JARs, including MonetDB
+  JDBC 2.27. DfAnalyzer/JAVA-DEPENDENCIES.md lists their released versions,
+  declared licenses and source references. Keep the accompanying
+  license files with the software when sharing an authorized distribution.
+
+Original MLProv code
+  This repository specifies no separate license for the original MLProv code.
 
 Study data
   data/sources.json records the download URLs and SHA-256 digests of the
   three reference CSV files. Each data directory contains the source
-  descriptor and extraction SQL. The providers' terms apply to the datasets.
+  descriptor and extraction SQL. The tracked study package contains neither
+  source CSVs nor SQLite snapshots. Building after preparation copies them
+  into the Docker image.
+
+  UCI distributes Heart Failure Clinical Records (doi:10.24432/C5Z89R)
+  and Diabetes 130-US Hospitals for Years 1999-2008 (doi:10.24432/C5230J)
+  under Creative Commons Attribution 4.0 International.
+  https://creativecommons.org/licenses/by/4.0/
+  The two official UCI CSVs match the SHA-256 digests in data/sources.json.
+  data/prepare.py preserves their values when importing them into SQLite.
+  The study scripts document subsequent transformations.
+
+  The uploader of the prepared AMP Parkinson table, sowrabhm/dataset v1,
+  lists CC BY 4.0. The official AMP PD data page refers to the competition
+  rules. Permission to redistribute the underlying observations in a public
+  archive or container image has not been verified.
+  https://www.kaggle.com/datasets/sowrabhm/dataset
+  https://www.kaggle.com/competitions/amp-parkinsons-disease-progression-prediction/rules

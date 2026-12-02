@@ -30,6 +30,7 @@ COPY --chown=mlprov:mlprov MLProvRecorder ./MLProvRecorder
 COPY --chown=mlprov:mlprov dfa-lib-python ./dfa-lib-python
 COPY --chown=mlprov:mlprov data ./data
 COPY --chown=mlprov:mlprov DfAnalyzer ./DfAnalyzer
+COPY --chown=mlprov:mlprov NOTICE.txt ./
 COPY --chown=mlprov:mlprov Evaluation_simple ./Evaluation_simple
 COPY --chown=mlprov:mlprov docker ./docker
 USER mlprov

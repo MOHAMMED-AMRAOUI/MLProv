@@ -46,6 +46,8 @@ The two campaigns contain **120 executions** in total. The CSVs include ten obse
 
 Run on Linux or WSL2 with Python 3.8 or newer before building the image. Input preparation is outside the timing interval.
 
+Review the [data credits and terms](#software-and-data-credits) before downloading the inputs. For Heart Failure alone, use the [single-case walkthrough](QUICKSTART.md).
+
 ```bash
 python3 data/prepare.py --download
 ```
@@ -129,4 +131,6 @@ Compare your answers with the archived [workstation](evidence/workstation/querie
 | Diabetes readmission | John Clore, Krzysztof Cios, Jonathan DeShazo and Beata Strack deposited *Diabetes 130-US Hospitals for Years 1999–2008*. Strack et al. describe the readmission study. [UCI dataset (2014)](https://doi.org/10.24432/C5230J) · [Study (2014)](https://doi.org/10.1155/2014/781670) | `diabetic_data.csv`, version 1 of [brandao/diabetes on Kaggle](https://www.kaggle.com/datasets/brandao/diabetes). |
 | AMP Parkinson | The Accelerating Medicines Partnership Parkinson’s Disease (AMP PD) hosted the progression-prediction competition. Goetz et al. describe the MDS-UPDRS motor examination used as the `updrs_3` target. [AMP PD competition (2023)](https://www.kaggle.com/competitions/amp-parkinsons-disease-progression-prediction) · [MDS-UPDRS (2008)](https://doi.org/10.1002/mds.22340) | `combined.csv`, the prepared visit table from version 1 of [sowrabhm/dataset on Kaggle](https://www.kaggle.com/datasets/sowrabhm/dataset). |
 
-The [source manifest](data/sources.json) identifies the exact input files by SHA-256. See [NOTICE.txt](NOTICE.txt) for upstream software notices.
+The [source manifest](data/sources.json) identifies the exact input files by SHA-256. UCI distributes Heart Failure and Diabetes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The uploader of the prepared AMP table also lists CC BY 4.0. The original AMP data are subject to the [competition rules](https://www.kaggle.com/competitions/amp-parkinsons-disease-progression-prediction/rules). A Docker image built after data preparation includes the local data files. Check permission for the original AMP observations before sharing an image that contains them.
+
+The [DfAnalyzer MIT notice](DfAnalyzer/LICENSE-DfAnalyzer.txt) and the [Python client BSD notice](dfa-lib-python/LICENSE.md) accompany their respective code. The bundled viewer includes the commercial Metronic 4.7.5 theme in both source and JAR form. Its standard terms restrict public redistribution of the theme sources. See the [publisher's terms](https://devs.keenthemes.com/faqs) and the [component notices](NOTICE.txt).
