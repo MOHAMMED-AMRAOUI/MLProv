@@ -1,0 +1,88 @@
+{
+  "counts": {
+    "dataflow": 3,
+    "dataflow_version": 30,
+    "task": 330
+  },
+  "isolation": [
+    {
+      "table": "ds_odatamartaccess",
+      "left": "datamartaccess_task_id",
+      "right": "datasetextraction_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_odatasetextraction",
+      "left": "datasetextraction_task_id",
+      "right": "loaddataset_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oloadeddataset",
+      "left": "loaddataset_task_id",
+      "right": "datacleaning_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_ocleaneddataset",
+      "left": "datacleaning_task_id",
+      "right": "splitdata_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_osplitdataset",
+      "left": "splitdata_task_id",
+      "right": "preprocessing_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_opreprocesseddataset",
+      "left": "preprocessing_task_id",
+      "right": "featureengineering_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oengineereddataset",
+      "left": "featureengineering_task_id",
+      "right": "featureselection_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oselectedfeaturedataset",
+      "left": "featureselection_task_id",
+      "right": "trainmodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_otrainmodel",
+      "left": "trainmodel_task_id",
+      "right": "evaluatemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_otrainmodel",
+      "left": "trainmodel_task_id",
+      "right": "savemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_otrainmodel",
+      "left": "evaluatemodel_task_id",
+      "right": "savemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oevaluationmetrics",
+      "left": "evaluatemodel_task_id",
+      "right": "savemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_osavedmodel",
+      "left": "savemodel_task_id",
+      "right": "deploymodel_task_id",
+      "cross_version_rows": 0
+    }
+  ],
+  "database_audit_status": "passed"
+}

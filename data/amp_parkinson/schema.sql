@@ -1,0 +1,20 @@
+CREATE TABLE "amp_visit_summary" (
+    "visit_id" TEXT,
+    "patient_id" TEXT,
+    "visit_month" TEXT,
+    "updrs_1" TEXT,
+    "updrs_2" TEXT,
+    "updrs_3" TEXT,
+    "updrs_4" TEXT,
+    "upd23b_clinical_state_on_medication" TEXT,
+    "PeptideAbundance_mean" TEXT,
+    "PeptideAbundance_median" TEXT,
+    "PeptideAbundance_std" TEXT,
+    "PeptideAbundance_min" TEXT,
+    "PeptideAbundance_max" TEXT,
+    "NPX_mean" TEXT,
+    "NPX_median" TEXT,
+    "NPX_std" TEXT,
+    "NPX_min" TEXT,
+    "NPX_max" TEXT
+);

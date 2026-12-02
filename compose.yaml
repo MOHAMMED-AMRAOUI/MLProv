@@ -1,0 +1,75 @@
+name: ${COMPOSE_PROJECT_NAME:-mlprov}
+
+x-common: &common
+  image: ${COMPOSE_PROJECT_NAME:-mlprov}-evaluation:local
+  build: .
+  init: true
+  environment: &environment
+    MLPROV_DB_HOST: monetdb
+    MLPROV_DB_PORT: "50000"
+    MLPROV_DB_NAME: mlprov_review
+    MLPROV_DB_PASSWORD: ${MLPROV_DB_PASSWORD:?Run sh docker/preparer.sh first}
+    DFA_URL: http://dfanalyzer:22000/
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    NUMEXPR_NUM_THREADS: "1"
+
+services:
+  monetdb:
+    <<: *common
+    command: [monetdb]
+    environment:
+      <<: *environment
+      MLPROV_DB_HOST: localhost
+    cpus: 2.0
+    mem_limit: 4g
+    memswap_limit: 4g
+    stop_grace_period: 45s
+    volumes:
+      - provenance:/var/lib/mlprov/monetdb
+    healthcheck:
+      test: [CMD, python, /opt/mlprov/docker/entrypoint.py, db-health]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  dfanalyzer:
+    <<: *common
+    command: [dfanalyzer]
+    cpus: 1.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    depends_on:
+      monetdb:
+        condition: service_healthy
+    volumes:
+      - ./Evaluation_simple:/opt/mlprov/Evaluation_simple:ro,z
+    healthcheck:
+      test: [CMD, python, /opt/mlprov/docker/entrypoint.py, http-health]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  evaluation:
+    <<: *common
+    command: [evaluation]
+    profiles: [evaluation]
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    cpus: 4.0
+    mem_limit: 8g
+    memswap_limit: 8g
+    depends_on:
+      dfanalyzer:
+        condition: service_healthy
+    volumes:
+      - ./Evaluation_simple:/opt/mlprov/Evaluation_simple:z
+
+networks:
+  default:
+    internal: true
+
+volumes:
+  provenance:

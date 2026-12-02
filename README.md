@@ -1,0 +1,106 @@
+# MLProv
+
+Research artifact for *MLProv: Data Mart-to-Model Provenance for Clinical Machine Learning Pipelines*.
+MLProv specializes the DfAnalyzer dataflow for clinical ML experiments. Starting from a saved model, a researcher can follow the recorded training and evaluation tasks back to feature selection, dataset extraction and access to the study data mart. The three experiments use local SQLite snapshots of public datasets.
+
+## 1. Inspect the published measurements
+
+Run this command from the repository root with Python 3. It reads two CSV files and needs only the Python standard library.
+
+```bash
+python3 evidence/check_timings.py
+```
+
+| Pipeline | Workstation M0 → M1 (s) | Overhead | Server M0 → M1 (s) | Overhead |
+|---|---:|---:|---:|---:|
+| Heart Failure | 5.199 → 6.186 | 18.97% | 3.632 → 4.284 | 17.95% |
+| Diabetes, 2,000 trees | 29.857 → 31.449 | 5.33% | 28.780 → 30.113 | 4.63% |
+| AMP Parkinson | 1.254 → 2.131 | 69.93% | 0.916 → 1.432 | 56.33% |
+
+M0 runs the baseline pipeline. M1 runs the same scientific steps with explicit calls to MLProvRecorder. Each mean uses ten whole-script times. The comparison uses the unrounded means within each environment: `100 × (mean M1 / mean M0 − 1)`. The checker also recomputes the sample standard deviations from the individual observations.
+
+- [Workstation timings](evidence/workstation/timings.csv) and [environment](evidence/workstation/environment.json). The workstation ran Python under Ubuntu/WSL2.
+- [Server timings](evidence/server/timings.csv) and [environment](evidence/server/environment.json). The server ran the evaluator, DfAnalyzer and MonetDB in separate Docker containers.
+- [Workstation metrics](evidence/workstation/metrics.csv) and [server metrics](evidence/server/metrics.csv). Filter by study, M0/M1, repetition and metric to inspect the individual test scores, including MAE, RMSE and R² for AMP.
+- [Figure from the paper](evidence/overhead.pdf). To plot the two archived campaigns again, install Matplotlib and run `python3 evidence/check_timings.py --plot comparison.pdf`.
+
+The two campaigns contain **120 executions** in total. The CSVs include ten observations per row (`temps_1_s` through `temps_10_s`), mean elapsed time (`temps_moyen_s`), fitting time (`fit_moyen_s`) and predictive metrics (`moyenne_*`). The overhead uses whole-script time. All timings include imports, SQL extraction, preparation, fitting, evaluation, plots and model saving/reloading. The launcher checks predictions and SQL records after the timer stops.
+
+## 2. Prepare the study sources
+
+Run on Linux or WSL2 with Python 3.8 or newer before building the image. Input preparation is outside the timing interval.
+
+```bash
+python3 data/prepare.py --download
+```
+
+This retrieves the three recorded CSV versions, verifies their SHA-256 digests, builds the SQLite study sources and compares every row returned by the extraction SQL with the original CSV. If a provider requires a sign-in or a manual download, obtain the specified file from the source below, place it at the indicated path, then run `python3 data/prepare.py`. The [source manifest](data/sources.json) contains the versioned download URLs and expected digests.
+
+| Study | Source file to place under `data/` | Data used for the experiment |
+|---|---|---|
+| [Heart Failure source](data/heart_failure/SOURCE_DESCRIPTOR.md) | `heart_failure/heart_failure_clinical_records_dataset.csv` | 299 records, binary `DEATH_EVENT` target |
+| [Diabetes source](data/diabetes/SOURCE_DESCRIPTOR.md) | `diabetes/diabetic_data.csv` | 101,766 encounters before preparation, readmission within 30 days, patient-grouped split |
+| [AMP Parkinson source](data/amp_parkinson/SOURCE_DESCRIPTOR.md) | `amp_parkinson/combined.csv` | 2,615 source rows, regression on `updrs_3` at the observed visit, row-level holdout |
+
+The CSVs remain subject to the original providers' terms. Each case directory contains the input schema, extraction SQL and source descriptor. Heart Failure also uses a generated descriptor that records the fingerprint of the SQLite file built on your machine.
+
+## 3. Run a new campaign
+
+**Docker on Linux or WSL2.** Run the commands below from the repository root with Docker Engine and the Compose plugin. The build requires access to the Ubuntu, MonetDB and Python package repositories. The original server campaign used a previously built image with the dependencies installed. The native workstation procedure is in [NATIVE.md](NATIVE.md).
+
+```bash
+sh docker/preparer.sh
+docker compose config --quiet
+docker compose build
+docker compose run --rm --no-deps evaluation --verifier
+docker compose up -d --wait monetdb dfanalyzer
+docker compose run --rm evaluation
+docker compose run --rm --no-deps evaluation --graphique
+```
+
+The first command creates a local `.env`. The syntax check (`--verifier`) parses the six scripts. The evaluation runs all three cases sequentially, with ten M0 and ten M1 executions per case, seed 42, alternating which mode goes first. To run Heart Failure alone, substitute `docker compose run --rm evaluation --cas heart_failure` for the evaluation command. A new Compose project creates its own provenance volume. To isolate a campaign from an earlier stack under the same account, set a distinct `COMPOSE_PROJECT_NAME` in the new checkout's `.env` before starting the services.
+
+After success, open `Evaluation_simple/resultats.csv` and `Evaluation_simple/overhead.pdf`. Per-run logs, metrics, model files and SQL reports are in `Evaluation_simple/sorties/<campaign>/`. The CSV and graph in this directory describe the latest successful campaign. Keep its artifacts at their recorded paths when inspecting provenance. Use `docker compose stop` after completing the SQL checks.
+
+**Server with restricted build access.** Build once on a compatible Linux architecture after preparing the three sources. On that machine, run `docker image save "$(docker compose --profile evaluation config --images | head -n 1)" | gzip > mlprov-image.tar.gz`. Transfer the archive and the same checkout to the server. There, run `sh docker/preparer.sh`, load the archive with `docker image load -i mlprov-image.tar.gz`, and tag the image using the name printed by the load command as the source and `"$(docker compose --profile evaluation config --images | head -n 1)"` as the destination. Resume at the syntax check above. The archive contains the prepared study inputs. MonetDB stores its run history in a separate volume.
+
+## 4. Trace a saved model in SQL
+
+Each instrumented execution gets a new version of its case's logical dataflow. The three measured pipelines execute eleven tasks, from data mart access to model saving. The specification also declares deployment for workflows that execute it. The model-saving task depends on both training and evaluation.
+
+List the versions in your own MonetDB catalog while the services are running:
+
+```bash
+docker compose exec -T -e DOTMONETDBFILE=/tmp/mlprov-monetdb.credentials monetdb \
+  mclient -h localhost -p 50000 -d mlprov_review <<'SQL'
+SELECT d.tag AS pipeline, v.version, COUNT(t.id) AS tasks
+FROM "public"."dataflow" d
+JOIN "public"."dataflow_version" v ON v.df_id = d.id
+LEFT JOIN "public"."task" t ON t.df_version = v.version
+GROUP BY d.tag, v.version
+ORDER BY d.tag, v.version;
+SQL
+```
+
+The [Q1–Q16 SQL file](evidence/provenance_queries.sql) uses version 1 as its example. To use the file as supplied:
+
+```bash
+docker compose exec -T -e DOTMONETDBFILE=/tmp/mlprov-monetdb.credentials monetdb \
+  mclient -h localhost -p 50000 -d mlprov_review < evidence/provenance_queries.sql
+```
+
+To inspect another run, change the `df_version=1` predicates in a working copy to a version returned by the first query. Q11 intentionally searches across versions for a 2,000-tree configuration. Q14 returns the metric names and values with the test-set reference. Q16 follows the saved model back to its source.
+
+Compare your answers with the archived [workstation](evidence/workstation/queries.json) and [server](evidence/server/queries.json) results, one representative version per case and environment. Run IDs and artifact paths belong to their original executions. The [per-run checks](evidence/verification_summary.json), [query value checks](evidence/query_value_checks.json) and [artifact reference check](evidence/sidecar_checks.json) report separate checks. Large metadata fields can refer to files produced by the pipeline. Retain the output directory from your own run to follow those references.
+
+## Implementation
+
+| Component | Where to read the code |
+|---|---|
+| Declared transformations, datasets, attributes and dependencies | [MLProv dataflow specification](dfa-lib-python/dfa_lib_python/dataflow.py) |
+| Instrumentation API | [MLProvRecorder](MLProvRecorder/MLProvRecorder.py) |
+| Paired baseline and instrumented scripts | [Heart Failure](Evaluation_simple/heart_failure), [Diabetes](Evaluation_simple/diabetes_2000), [AMP Parkinson](Evaluation_simple/amp_parkinson) |
+| Timing, numerical checks, SQL checks and per-campaign plotting | [Evaluation launcher](Evaluation_simple/evaluer.py) |
+| Provenance service and database initialization | [DfAnalyzer](DfAnalyzer), [empty catalog](DfAnalyzer/schema_empty.sql), [Compose configuration](compose.yaml) |
+
+See [NOTICE.txt](NOTICE.txt) for the upstream components and license information.

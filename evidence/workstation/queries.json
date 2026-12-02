@@ -1,0 +1,898 @@
+{
+  "heart_failure": {
+    "version": 1,
+    "queries": {
+      "Q1": {
+        "rows": [
+          [
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "hf_extract_20261127T145623Z_f5e46d08",
+            "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+            "LOCAL_PUBLIC_CSV_TEST_HEART_FAILURE"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q2": {
+        "rows": [
+          [
+            "1",
+            "20261124T092321Z_bc9555a6",
+            "492c18860a58e120b50ea73bf9e9b356bf5d206a5b1fa205d7080104676472ef",
+            "local_file;sqlite_uri_mode=ro;query_only=1"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q3": {
+        "rows": [
+          [
+            "1",
+            "SELECT\\n    \"age\",\\n    \"anaemia\",\\n    \"creatinine_phosphokinase\",\\n    \"diabetes\",\\n    \"ejection_fraction\",\\n    \"high_blood_pressure\",\\n    \"platelets\",\\n    \"serum_creatinine\",\\n    \"serum_sodium\",\\n    \"sex\",\\n    \"smoking\",\\n    \"time\",\\n    \"DEATH_EVENT\"\\nFROM \"heart_failure_records\"\\nORDER BY rowid;\\n",
+            "All 299 public Heart Failure records; no SQL filtering",
+            "DEATH_EVENT: 0 ou 1 ; colonne brute extraite telle quelle."
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q4": {
+        "rows": [
+          [
+            "1",
+            "299",
+            "13",
+            "[\"age\",\"anaemia\",\"creatinine_phosphokinase\",\"diabetes\",\"ejection_fraction\",\"high_blood_pressure\",\"platelets\",\"serum_creatinine\",\"serum_sodium\",\"sex\",\"smoking\",\"time\",\"DEATH_EVENT\"]",
+            "{\"DEATH_EVENT\":\"int64\",\"age\":\"float64\",\"anaemia\":\"int64\",\"creatinine_phosphokinase\":\"int64\",\"diabetes\":\"int64\",\"ejection_fraction\":\"int64\",\"high_blood_pressure\":\"int64\",\"platelets\":\"float64\",\"serum_creatinine\":\"float64\",\"serum_sodium\":\"int64\",\"sex\":\"int64\",\"smoking\":\"int64\",\"time\":\"int64\"}",
+            "{\"DEATH_EVENT\":0,\"age\":0,\"anaemia\":0,\"creatinine_phosphokinase\":0,\"diabetes\":0,\"ejection_fraction\":0,\"high_blood_pressure\":0,\"platelets\":0,\"serum_creatinine\":0,\"serum_sodium\":0,\"sex\":0,\"smoking\":0,\"time\":0}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q5": {
+        "rows": [
+          [
+            "1",
+            "299",
+            "0",
+            "0",
+            "{\"duplicates_detected\":0,\"duplicates_removed\":0,\"missing_predictor_cells\":0}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q6": {
+        "rows": [
+          [
+            "1",
+            "239",
+            "0",
+            "60",
+            "cbb9dfe47ddb4d4e887ebeab0b7a4f48ce677df36c1c19391da2fd6089bdd6da",
+            "8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151",
+            "stratified_holdout_train_test",
+            "not_applicable_no_patient_id",
+            "42"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q7": {
+        "rows": [
+          [
+            "1",
+            "deterministic_log1p",
+            "[\"creatinine_phosphokinase\",\"serum_creatinine\"]",
+            "{\"creatinine_phosphokinase\":\"ln(1+x)\",\"serum_creatinine\":\"ln(1+x)\"}",
+            "{\"keep_original_columns\":true}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q8": {
+        "rows": [
+          [
+            "1",
+            "preprocessing",
+            "train",
+            "[\"train\",\"test\"]"
+          ],
+          [
+            "1",
+            "selection",
+            "train",
+            "[\"train\",\"test\"]"
+          ]
+        ],
+        "row_count": 2
+      },
+      "Q9": {
+        "rows": [
+          [
+            "1",
+            "[\"age\",\"anaemia\",\"creatinine_phosphokinase\",\"ejection_fraction\",\"high_blood_pressure\",\"serum_creatinine\",\"serum_sodium\",\"log1p_serum_creatinine\"]",
+            "[\"diabetes\",\"platelets\",\"sex\",\"smoking\",\"log1p_creatinine_phosphokinase\"]",
+            "{\"age\":9.554667468332362,\"anaemia\":1.5853856053296156,\"creatinine_phosphokinase\":1.973346594291225,\"diabetes\":0.49176655217703535,\"ejection_fraction\":20.042781289043013,\"high_blood_pressure\":2.3289763863860378,\"log1p_creatinine_phosphokinase\":0.5184001439715699,\"log1p_serum_creatinine\":37.32788690289585,\"platelets\":0.46591385797165347,\"serum_creatinine\":24.88776920607877,\"serum_sodium\":6.336195647040672,\"sex\":0.04124788760147417,\"smoking\":0.20115322546567518}",
+            "13",
+            "8"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q10": {
+        "rows": [
+          [
+            "1",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced\",\"criterion\":\"gini\",\"max_depth\":10,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":1,\"min_samples_split\":5,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":100,\"n_jobs\":1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}",
+            "42"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q11": {
+        "rows": [
+          [
+            "mlprov_diabetes_m1",
+            "11",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "12",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "13",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "14",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "15",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "16",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "17",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "18",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "19",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "20",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ]
+        ],
+        "row_count": 10
+      },
+      "Q12": {
+        "rows": [
+          [
+            "1",
+            "{\"joblib\":\"1.6.0\",\"numpy\":\"2.2.6\",\"pandas\":\"2.3.3\",\"python\":\"3.10.11\",\"scikit_learn\":\"1.7.2\"}",
+            "scikit-learn",
+            "1.7.2"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q13": {
+        "rows": [
+          [
+            "1",
+            "stratified_holdout_test_only",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q14": {
+        "rows": [
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.average_precision",
+            "0.6559034280240936",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.balanced_accuracy",
+            "0.6636713735558408",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.brier_score",
+            "0.16343071231466713",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.f1_score",
+            "0.5294117647058824",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.mcc",
+            "0.3516572416082515",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.negative_predictive_value",
+            "0.7777777777777778",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.precision",
+            "0.6",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.recall_sensitivity",
+            "0.47368421052631576",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.roc_auc",
+            "0.810012836970475",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ],
+          [
+            "1",
+            "heart_failure_20261127T145623Z_f5e46d08",
+            "test.specificity",
+            "0.8536585365853658",
+            "{\"test_ids_hash\":\"8cd9924c23593d52a157a76f6daff15dcd4323b31df87dffad124dfca99c5151\",\"test_rows\":60,\"validation_used\":false}"
+          ]
+        ],
+        "row_count": 10
+      },
+      "Q15": {
+        "rows": [
+          [
+            "1",
+            "<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/heart_failure_m1_1/heart_failure_random_forest.joblib",
+            "joblib",
+            "edaeedf23b684e1a78d2b1de20a12c3f98238fbe001ca204c59b4d11c08ed15e"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q16": {
+        "rows": [
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+          ]
+        ],
+        "row_count": 1
+      }
+    }
+  },
+  "diabetes_2000": {
+    "version": 11,
+    "queries": {
+      "Q1": {
+        "rows": [
+          [
+            "diabetes_20261127T145849Z_feef8435",
+            "diabetes_20261127T145849Z_feef8435",
+            "da21942c25a10a51a8842907ab01a8530b06232616b17d317441d592a20c4359",
+            "LOCAL_PUBLIC_SQLITE_diabetes"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q2": {
+        "rows": [
+          [
+            "11",
+            "sha256:7586bb4de632527f8bcdb7cf4c56c79f111c791cf45511130ffcf65a20a280c4",
+            "7586bb4de632527f8bcdb7cf4c56c79f111c791cf45511130ffcf65a20a280c4",
+            "local_read_only"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q3": {
+        "rows": [
+          [
+            "11",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/capture_metadata/dataset_extraction.json#sql_query;sha256=24daa426d96423dc447e3beeca285530cff8bbce2454e3971f0bf32a7737fc91",
+            "all public source records",
+            "readmitted <30"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q4": {
+        "rows": [
+          [
+            "11",
+            "101766",
+            "50",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/capture_metadata/load_dataset.json#column_names;sha256=83da9e495742d80d3ad4bc8e8e56a30c0ee0d7e2ab999906844e34a1a429c659",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/capture_metadata/load_dataset.json#column_types;sha256=d18e6b56a58c8eda28593eabe86b00762f72216225cbeb254d8a2f26519f99a1",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/capture_metadata/load_dataset.json#missing_summary;sha256=a6542496567a95e806c97f0c4e871dbb56116ab2ae891e70c9a79222e098176d"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q5": {
+        "rows": [
+          [
+            "11",
+            "101763",
+            "0",
+            "3",
+            "{\"clean_shape\":[101763,47],\"raw_shape\":[101766,50]}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q6": {
+        "rows": [
+          [
+            "11",
+            "81670",
+            "0",
+            "20093",
+            "28cb9b5a39981b0e23c97134f7c7305be18c6ddbebe349ea514cdd99db0b43a7",
+            "d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd",
+            "GroupShuffleSplit",
+            "patient_nbr",
+            "42"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q7": {
+        "rows": [
+          [
+            "11",
+            "none_passthrough",
+            "[]",
+            "none",
+            "{}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q8": {
+        "rows": [
+          [
+            "11",
+            "preprocessing",
+            "train",
+            "[\"train\",\"test\"]"
+          ],
+          [
+            "11",
+            "selection",
+            "train",
+            "[\"train\",\"test\"]"
+          ]
+        ],
+        "row_count": 2
+      },
+      "Q9": {
+        "rows": [
+          [
+            "11",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/capture_metadata/feature_selection.json#selected_features;sha256=3e0cee7efe1cb2b1582726510614e35fae617f9ef6e3b20508cd8e4792ab6d07",
+            "[\"cat__acetohexamide_No\",\"cat__examide_No\",\"cat__citoglipton_No\",\"cat__metformin-pioglitazone_No\"]",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/capture_metadata/feature_selection.json#importance_scores;sha256=b932c140b02cfdde20fc8d673fbd5ea877653499b86ece146a3d6d1902b25063",
+            "2281",
+            "2277"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q10": {
+        "rows": [
+          [
+            "11",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}",
+            "42"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q11": {
+        "rows": [
+          [
+            "mlprov_diabetes_m1",
+            "11",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "12",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "13",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "14",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "15",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "16",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "17",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "18",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "19",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "20",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ]
+        ],
+        "row_count": 10
+      },
+      "Q12": {
+        "rows": [
+          [
+            "11",
+            "{\"numpy\":\"2.2.6\",\"python\":\"3.10.11\"}",
+            "scikit-learn",
+            "1.7.2"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q13": {
+        "rows": [
+          [
+            "11",
+            "test_holdout",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q14": {
+        "rows": [
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.accuracy",
+            "0.6254914646891953",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ],
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.balanced_accuracy",
+            "0.6085130851591058",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ],
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.f1",
+            "0.255024255024255",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ],
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.mcc",
+            "0.13858135724534837",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ],
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.precision",
+            "0.16291424234758412",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ],
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.recall",
+            "0.5867881548974943",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ],
+          [
+            "11",
+            "diabetes_20261127T145849Z_feef8435",
+            "test.roc_auc",
+            "0.6533271683045229",
+            "{\"hash\":\"d14f9b81e94458233fd1080ee4396917bffdc3c16f4c7140c0400b61591f2fdd\",\"rows\":20093,\"threshold_applicable\":true}"
+          ]
+        ],
+        "row_count": 7
+      },
+      "Q15": {
+        "rows": [
+          [
+            "11",
+            "<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/diabetes_2000_m1_1/diabetes_random_forest.joblib",
+            "joblib",
+            "c4c3d97f2e345a5b815de8446171788adc0aee41dc47843a3fbedcb3526e09e3"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q16": {
+        "rows": [
+          [
+            "111",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118",
+            "119",
+            "120",
+            "121"
+          ]
+        ],
+        "row_count": 1
+      }
+    }
+  },
+  "amp_parkinson": {
+    "version": 21,
+    "queries": {
+      "Q1": {
+        "rows": [
+          [
+            "amp_parkinson_20261127T150858Z_a3f6b382",
+            "amp_parkinson_20261127T150858Z_a3f6b382",
+            "639f88237f26d1fd2a79e2f27343eba4257bd8c9eae2b487954f6f0466a00f6a",
+            "LOCAL_PUBLIC_SQLITE_amp_parkinson"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q2": {
+        "rows": [
+          [
+            "21",
+            "sha256:81e637e910b650878d87729c43617d2824585db1bf6f8b76e78e0d5011569780",
+            "81e637e910b650878d87729c43617d2824585db1bf6f8b76e78e0d5011569780",
+            "local_read_only"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q3": {
+        "rows": [
+          [
+            "21",
+            "SELECT\\n    \"visit_id\",\\n    \"patient_id\",\\n    \"visit_month\",\\n    \"updrs_1\",\\n    \"updrs_2\",\\n    \"updrs_3\",\\n    \"updrs_4\",\\n    \"upd23b_clinical_state_on_medication\",\\n    \"PeptideAbundance_mean\",\\n    \"PeptideAbundance_median\",\\n    \"PeptideAbundance_std\",\\n    \"PeptideAbundance_min\",\\n    \"PeptideAbundance_max\",\\n    \"NPX_mean\",\\n    \"NPX_median\",\\n    \"NPX_std\",\\n    \"NPX_min\",\\n    \"NPX_max\"\\nFROM \"amp_visit_summary\"\\nORDER BY rowid;\\n",
+            "all public source records",
+            "observed visit updrs_3"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q4": {
+        "rows": [
+          [
+            "21",
+            "2615",
+            "18",
+            "[\"visit_id\",\"patient_id\",\"visit_month\",\"updrs_1\",\"updrs_2\",\"updrs_3\",\"updrs_4\",\"upd23b_clinical_state_on_medication\",\"PeptideAbundance_mean\",\"PeptideAbundance_median\",\"PeptideAbundance_std\",\"PeptideAbundance_min\",\"PeptideAbundance_max\",\"NPX_mean\",\"NPX_median\",\"NPX_std\",\"NPX_min\",\"NPX_max\"]",
+            "{\"NPX_max\":\"float64\",\"NPX_mean\":\"float64\",\"NPX_median\":\"float64\",\"NPX_min\":\"float64\",\"NPX_std\":\"float64\",\"PeptideAbundance_max\":\"float64\",\"PeptideAbundance_mean\":\"float64\",\"PeptideAbundance_median\":\"float64\",\"PeptideAbundance_min\":\"float64\",\"PeptideAbundance_std\":\"float64\",\"patient_id\":\"int64\",\"upd23b_clinical_state_on_medication\":\"object\",\"updrs_1\":\"float64\",\"updrs_2\":\"float64\",\"updrs_3\":\"float64\",\"updrs_4\":\"float64\",\"visit_id\":\"object\",\"visit_month\":\"int64\"}",
+            "{\"NPX_max\":1547,\"NPX_mean\":1547,\"NPX_median\":1547,\"NPX_min\":1547,\"NPX_std\":1547,\"PeptideAbundance_max\":1547,\"PeptideAbundance_mean\":1547,\"PeptideAbundance_median\":1547,\"PeptideAbundance_min\":1547,\"PeptideAbundance_std\":1547,\"patient_id\":0,\"upd23b_clinical_state_on_medication\":1327,\"updrs_1\":1,\"updrs_2\":2,\"updrs_3\":25,\"updrs_4\":1038,\"visit_id\":0,\"visit_month\":0}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q5": {
+        "rows": [
+          [
+            "21",
+            "2590",
+            "0",
+            "25",
+            "{\"clean_shape\":[2590,18],\"raw_shape\":[2615,18]}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q6": {
+        "rows": [
+          [
+            "21",
+            "2072",
+            "0",
+            "518",
+            "8081f2cf16a4916ff99e95c7a0959e7f3ec73dab4e1a678b090a5786e1d05291",
+            "b08f61c597ac42c23cb236949e2f607782f37707f722addcc0d45f90c854f9ac",
+            "train_test_split_rows",
+            "none",
+            "42"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q7": {
+        "rows": [
+          [
+            "21",
+            "none_passthrough",
+            "[]",
+            "none",
+            "{}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q8": {
+        "rows": [
+          [
+            "21",
+            "preprocessing",
+            "train",
+            "[\"train\",\"test\"]"
+          ],
+          [
+            "21",
+            "selection",
+            "not_applicable",
+            "[\"train\",\"test\"]"
+          ]
+        ],
+        "row_count": 2
+      },
+      "Q9": {
+        "rows": [
+          [
+            "21",
+            "artifact:<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/amp_parkinson_m1_1/capture_metadata/feature_selection.json#selected_features;sha256=4b5a817e2acea35b9ce3dc3c9be1344bd92ae0e81517cd97b35e7a4357817f1c",
+            "[]",
+            "[]",
+            "2090",
+            "2090"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q10": {
+        "rows": [
+          [
+            "21",
+            "RandomForestRegressor",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"criterion\":\"squared_error\",\"max_depth\":null,\"max_features\":1.0,\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":1,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":10,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}",
+            "42"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q11": {
+        "rows": [
+          [
+            "mlprov_diabetes_m1",
+            "11",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "12",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "13",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "14",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "15",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "16",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "17",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "18",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "19",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ],
+          [
+            "mlprov_diabetes_m1",
+            "20",
+            "RandomForestClassifier",
+            "{\"bootstrap\":true,\"ccp_alpha\":0.0,\"class_weight\":\"balanced_subsample\",\"criterion\":\"gini\",\"max_depth\":12,\"max_features\":\"sqrt\",\"max_leaf_nodes\":null,\"max_samples\":null,\"min_impurity_decrease\":0.0,\"min_samples_leaf\":10,\"min_samples_split\":2,\"min_weight_fraction_leaf\":0.0,\"monotonic_cst\":null,\"n_estimators\":2000,\"n_jobs\":-1,\"oob_score\":false,\"random_state\":42,\"verbose\":0,\"warm_start\":false}"
+          ]
+        ],
+        "row_count": 10
+      },
+      "Q12": {
+        "rows": [
+          [
+            "21",
+            "{\"numpy\":\"2.2.6\",\"python\":\"3.10.11\"}",
+            "scikit-learn",
+            "1.7.2"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q13": {
+        "rows": [
+          [
+            "21",
+            "test_holdout",
+            "{\"hash\":\"b08f61c597ac42c23cb236949e2f607782f37707f722addcc0d45f90c854f9ac\",\"rows\":518,\"threshold_applicable\":false}"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q14": {
+        "rows": [
+          [
+            "21",
+            "amp_parkinson_20261127T150858Z_a3f6b382",
+            "test.mae",
+            "6.413899613899615",
+            "{\"hash\":\"b08f61c597ac42c23cb236949e2f607782f37707f722addcc0d45f90c854f9ac\",\"rows\":518,\"threshold_applicable\":false}"
+          ],
+          [
+            "21",
+            "amp_parkinson_20261127T150858Z_a3f6b382",
+            "test.r2",
+            "0.6228338563344591",
+            "{\"hash\":\"b08f61c597ac42c23cb236949e2f607782f37707f722addcc0d45f90c854f9ac\",\"rows\":518,\"threshold_applicable\":false}"
+          ],
+          [
+            "21",
+            "amp_parkinson_20261127T150858Z_a3f6b382",
+            "test.rmse",
+            "8.931954262635191",
+            "{\"hash\":\"b08f61c597ac42c23cb236949e2f607782f37707f722addcc0d45f90c854f9ac\",\"rows\":518,\"threshold_applicable\":false}"
+          ]
+        ],
+        "row_count": 3
+      },
+      "Q15": {
+        "rows": [
+          [
+            "21",
+            "<PROJECT_ROOT>/Evaluation_simple/sorties/20261127T145617_396690Z/amp_parkinson_m1_1/amp_parkinson_random_forest.joblib",
+            "joblib",
+            "57754fadb593c41a204eb1af4365d7b625510909174f59884fd6fd9026953871"
+          ]
+        ],
+        "row_count": 1
+      },
+      "Q16": {
+        "rows": [
+          [
+            "221",
+            "222",
+            "223",
+            "224",
+            "225",
+            "226",
+            "227",
+            "228",
+            "229",
+            "230",
+            "231"
+          ]
+        ],
+        "row_count": 1
+      }
+    }
+  }
+}

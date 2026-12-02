@@ -1,0 +1,43 @@
+{
+  "descriptor_format_version": 1,
+  "scope": "local_public_csv_sqlite_test",
+  "datamart": {
+    "name": "LOCAL_PUBLIC_CSV_TEST_HEART_FAILURE",
+    "version": "20261124T092321Z_bc9555a6",
+    "schema_version": "raw_csv_text_v1",
+    "database_path": "data/heart_failure/public_source.sqlite3",
+    "database_sha256": "492c18860a58e120b50ea73bf9e9b356bf5d206a5b1fa205d7080104676472ef"
+  },
+  "extraction": {
+    "query_file": "data/heart_failure/extraction.sql",
+    "query_sha256": "2cc7ce735e6146a444829499da0679f2ef2fbc4ce57852c63333f534b9196123",
+    "table": "heart_failure_records",
+    "columns": [
+      "age",
+      "anaemia",
+      "creatinine_phosphokinase",
+      "diabetes",
+      "ejection_fraction",
+      "high_blood_pressure",
+      "platelets",
+      "serum_creatinine",
+      "serum_sodium",
+      "sex",
+      "smoking",
+      "time",
+      "DEATH_EVENT"
+    ],
+    "target_definition": "DEATH_EVENT: 0 ou 1 ; colonne brute extraite telle quelle.",
+    "filters": "none",
+    "joins": "none",
+    "cohort": "All 299 public Heart Failure records; no SQL filtering",
+    "expected_rows": 299
+  },
+  "reference": {
+    "csv_path": "data/heart_failure/heart_failure_clinical_records_dataset.csv",
+    "csv_sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+    "markdown_path": "data/heart_failure/SOURCE_DESCRIPTOR.md",
+    "m0_script_path": "Evaluation_simple/heart_failure/m0.py",
+    "m0_script_sha256": "168860113a6e6d8acfd38dcbe47c5b3485df22b4635ffe85398851699edd4c10"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "case": "amp_parkinson",
+    "file": "amp_parkinson/combined.csv",
+    "rows": 2615,
+    "sha256": "49eb774a9919789609f3150161dffa4506d3a2f5fb21626549145e823aeb9908",
+    "download_url": "https://www.kaggle.com/api/v1/datasets/download/sowrabhm/dataset?datasetVersionNumber=1"
+  },
+  {
+    "case": "diabetes",
+    "file": "diabetes/diabetic_data.csv",
+    "rows": 101766,
+    "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "download_url": "https://www.kaggle.com/api/v1/datasets/download/brandao/diabetes?datasetVersionNumber=1"
+  },
+  {
+    "case": "heart_failure",
+    "file": "heart_failure/heart_failure_clinical_records_dataset.csv",
+    "rows": 299,
+    "sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+    "download_url": "https://raw.githubusercontent.com/elazzouzi1080/TracIA_Usecases/b21bd5ec9551eb18e68d4763d0b4f73249474b41/use_cases/data/heart_failure_clinical_records_dataset.csv"
+  }
+]

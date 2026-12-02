@@ -1,0 +1,7 @@
+di_dir=.
+dbms=MONETDB
+db_server=localhost
+db_port=50000
+db_name=mlprov_review
+db_user=monetdb
+db_password=CHANGE_ME

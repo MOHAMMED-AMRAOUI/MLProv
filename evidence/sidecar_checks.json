@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "references_checked": {
+    "pc": 90,
+    "server": 90
+  },
+  "digest_scope": "canonical JSON field value; not whole sidecar file"
+}

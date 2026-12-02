@@ -1,0 +1,521 @@
+{
+  "campaigns": {
+    "pc": {
+      "campaign": "20261127T145617_396690Z",
+      "cases": {
+        "heart_failure": {
+          "m0_runs": 10,
+          "m1_runs": 10,
+          "saved_sql_reports": [
+            {
+              "df_version": 1,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 2,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 3,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 4,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 5,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 6,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 7,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 8,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 9,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 10,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            }
+          ],
+          "metrics_byte_identical": true,
+          "predictions_byte_identical": true,
+          "numerical_check": "All metrics/predictions compare at absolute tolerance 1e-12; serialization bytes need not be identical.",
+          "extracted_dataset_sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912"
+        },
+        "diabetes_2000": {
+          "m0_runs": 10,
+          "m1_runs": 10,
+          "saved_sql_reports": [
+            {
+              "df_version": 11,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 12,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 13,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 14,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 15,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 16,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 17,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 18,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 19,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 20,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            }
+          ],
+          "metrics_byte_identical": true,
+          "predictions_byte_identical": false,
+          "numerical_check": "All metrics/predictions compare at absolute tolerance 1e-12; serialization bytes need not be identical.",
+          "extracted_dataset_sha256": "da21942c25a10a51a8842907ab01a8530b06232616b17d317441d592a20c4359"
+        },
+        "amp_parkinson": {
+          "m0_runs": 10,
+          "m1_runs": 10,
+          "saved_sql_reports": [
+            {
+              "df_version": 21,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 22,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 23,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 24,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 25,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 26,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 27,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 28,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 29,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 30,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            }
+          ],
+          "metrics_byte_identical": true,
+          "predictions_byte_identical": true,
+          "numerical_check": "All metrics/predictions compare at absolute tolerance 1e-12; serialization bytes need not be identical.",
+          "extracted_dataset_sha256": "639f88237f26d1fd2a79e2f27343eba4257bd8c9eae2b487954f6f0466a00f6a"
+        }
+      }
+    },
+    "server": {
+      "campaign": "20261130T132803_447587Z",
+      "cases": {
+        "heart_failure": {
+          "m0_runs": 10,
+          "m1_runs": 10,
+          "saved_sql_reports": [
+            {
+              "df_version": 1,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 2,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 3,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 4,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 5,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 6,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 7,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 8,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 9,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 10,
+              "tasks": 11,
+              "persisted_values_compared": 172,
+              "materialized_relations": 11
+            }
+          ],
+          "metrics_byte_identical": true,
+          "predictions_byte_identical": true,
+          "numerical_check": "All metrics/predictions compare at absolute tolerance 1e-12; serialization bytes need not be identical.",
+          "extracted_dataset_sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912"
+        },
+        "diabetes_2000": {
+          "m0_runs": 10,
+          "m1_runs": 10,
+          "saved_sql_reports": [
+            {
+              "df_version": 11,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 12,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 13,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 14,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 15,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 16,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 17,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 18,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 19,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 20,
+              "tasks": 11,
+              "persisted_values_compared": 154,
+              "materialized_relations": 11
+            }
+          ],
+          "metrics_byte_identical": true,
+          "predictions_byte_identical": false,
+          "numerical_check": "All metrics/predictions compare at absolute tolerance 1e-12; serialization bytes need not be identical.",
+          "extracted_dataset_sha256": "da21942c25a10a51a8842907ab01a8530b06232616b17d317441d592a20c4359"
+        },
+        "amp_parkinson": {
+          "m0_runs": 10,
+          "m1_runs": 10,
+          "saved_sql_reports": [
+            {
+              "df_version": 21,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 22,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 23,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 24,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 25,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 26,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 27,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 28,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 29,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            },
+            {
+              "df_version": 30,
+              "tasks": 11,
+              "persisted_values_compared": 130,
+              "materialized_relations": 11
+            }
+          ],
+          "metrics_byte_identical": true,
+          "predictions_byte_identical": true,
+          "numerical_check": "All metrics/predictions compare at absolute tolerance 1e-12; serialization bytes need not be identical.",
+          "extracted_dataset_sha256": "639f88237f26d1fd2a79e2f27343eba4257bd8c9eae2b487954f6f0466a00f6a"
+        }
+      }
+    }
+  },
+  "cross_environment_checks": {
+    "extracted_csv_byte_identical": true,
+    "test_predictions_equal_atol_1e_12": true,
+    "model_hyperparameters_identical": true
+  },
+  "local_isolation": [
+    {
+      "table": "ds_ocleaneddataset",
+      "left": "datacleaning_task_id",
+      "right": "splitdata_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_odatamartaccess",
+      "left": "datamartaccess_task_id",
+      "right": "datasetextraction_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_odatasetextraction",
+      "left": "datasetextraction_task_id",
+      "right": "loaddataset_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oengineereddataset",
+      "left": "featureengineering_task_id",
+      "right": "featureselection_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oevaluationmetrics",
+      "left": "evaluatemodel_task_id",
+      "right": "savemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oloadeddataset",
+      "left": "loaddataset_task_id",
+      "right": "datacleaning_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_opreprocesseddataset",
+      "left": "preprocessing_task_id",
+      "right": "featureengineering_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_osavedmodel",
+      "left": "savemodel_task_id",
+      "right": "deploymodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_oselectedfeaturedataset",
+      "left": "featureselection_task_id",
+      "right": "trainmodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_osplitdataset",
+      "left": "splitdata_task_id",
+      "right": "preprocessing_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_otrainmodel",
+      "left": "trainmodel_task_id",
+      "right": "evaluatemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_otrainmodel",
+      "left": "trainmodel_task_id",
+      "right": "savemodel_task_id",
+      "cross_version_rows": 0
+    },
+    {
+      "table": "ds_otrainmodel",
+      "left": "evaluatemodel_task_id",
+      "right": "savemodel_task_id",
+      "cross_version_rows": 0
+    }
+  ],
+  "server_database_audit_status": "passed",
+  "note": "Per-run SQL summaries are existing campaign reports. Q1-Q16 queries and isolation audits were subsequently executed in both environments without ML training. See query result status and value checks for exact scope."
+}

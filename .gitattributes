@@ -1,0 +1,2 @@
+# Preserve the exact bytes hashed by the pipeline on Linux and Windows checkouts.
+* -text

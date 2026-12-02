@@ -1,0 +1,38 @@
+{
+  "pc/heart_failure": {
+    "metadata_values_compared": 81,
+    "matching_2000_tree_models": 10,
+    "distinct_path_tasks": 11,
+    "passed": true
+  },
+  "pc/diabetes_2000": {
+    "metadata_values_compared": 72,
+    "matching_2000_tree_models": 10,
+    "distinct_path_tasks": 11,
+    "passed": true
+  },
+  "pc/amp_parkinson": {
+    "metadata_values_compared": 60,
+    "matching_2000_tree_models": 10,
+    "distinct_path_tasks": 11,
+    "passed": true
+  },
+  "server/heart_failure": {
+    "metadata_values_compared": 81,
+    "matching_2000_tree_models": 10,
+    "distinct_path_tasks": 11,
+    "passed": true
+  },
+  "server/diabetes_2000": {
+    "metadata_values_compared": 72,
+    "matching_2000_tree_models": 10,
+    "distinct_path_tasks": 11,
+    "passed": true
+  },
+  "server/amp_parkinson": {
+    "metadata_values_compared": 60,
+    "matching_2000_tree_models": 10,
+    "distinct_path_tasks": 11,
+    "passed": true
+  }
+}
