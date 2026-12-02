@@ -11,6 +11,8 @@ git clone https://github.com/MOHAMMED-AMRAOUI/MLProv.git
 cd MLProv
 ```
 
+**First run:** [Start MonetDB and DfAnalyzer, run Heart Failure once, and query the saved model](QUICKSTART.md). The walkthrough includes four SQL examples with answers from the paper's experiments. For a native Ubuntu installation, see the [workstation guide](NATIVE.md).
+
 ## Explore a recorded experiment
 
 **Which predictors reached the Heart Failure model?** In the [recorded query results](evidence/workstation/queries.json), open `heart_failure → queries → Q7`. The pipeline computed logarithmic forms of serum creatinine and creatinine phosphokinase and kept both original columns. Then open `Q9`. Among the eight selected predictors, serum creatinine appears in both forms. Only the original creatinine phosphokinase appears. You can follow this example directly in the JSON file. The [SQL behind Q7 and Q9](evidence/provenance_queries.sql) lets you ask the same questions of a new run.
