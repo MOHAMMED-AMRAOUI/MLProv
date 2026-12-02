@@ -15,6 +15,5 @@ Execute the exact query in `extraction.sql`, export its rows, and compare the
 parsed result with `diabetic_data.csv` before performing ML operations.
 CSV SHA-256: `0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97`.
 
-All of these paths are relative to this descriptor. M1 records the new access
-and extraction during each actual execution; this document does not claim that
-an execution has already taken place on the reviewer's machine.
+File paths are relative to this descriptor. Each M1 execution records its own
+source access and SQL extraction.

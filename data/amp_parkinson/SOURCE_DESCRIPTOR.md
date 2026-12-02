@@ -15,6 +15,5 @@ Execute the exact query in `extraction.sql`, export its rows, and compare the
 parsed result with `combined.csv` before performing ML operations.
 CSV SHA-256: `49eb774a9919789609f3150161dffa4506d3a2f5fb21626549145e823aeb9908`.
 
-All of these paths are relative to this descriptor. M1 records the new access
-and extraction during each actual execution; this document does not claim that
-an execution has already taken place on the reviewer's machine.
+File paths are relative to this descriptor. Each M1 execution records its own
+source access and SQL extraction.

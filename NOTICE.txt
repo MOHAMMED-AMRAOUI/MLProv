@@ -1,28 +1,19 @@
-MLProv research artifact
+MLProv software and third-party components
 
-This directory is a portable copy of the existing MLProv V1 implementation.
-The recorder and dfa_lib_python implementation are unchanged. DfAnalyzer has
-one packaging adjustment: WebApplication reads the HTTP port from the JVM
-property mlprov.port, defaulting to the original 22000. This class was compiled
-locally and updated in the bundled JAR; the other JAR entries are unchanged. Pipeline changes are
-limited to source/support paths, output paths and configurable service addresses.
-The Heart Failure source descriptor now hashes the bundled M0 entry point.
+MLProv specializes DfAnalyzer for data mart-to-model provenance. The source
+and Maven configuration for the Java service are in DfAnalyzer/. The bundled
+DfAnalyzer-1.0.jar includes a locally compiled WebApplication class that
+reads the HTTP port from the JVM property mlprov.port (default 22000).
 
-Capture corrections (27 November 2026): independent UTC/UUID identities for
-Diabetes/AMP; verified SQLite opening before access capture; content-based
-snapshot version labels; measured missing-cell counts; fitted encoder/scaler
-metadata with explicit NaN/Inf representation. SQL CSV readers accept the
-larger fitted-state JSON. Scientific pipelines and dataflow definitions remain
-unchanged; historical database rows are not rewritten.
+Upstream projects
+  DfAnalyzer       https://hpcdb.github.io/armful/dfanalyzer.html
+  dfa-lib-python   https://gitlab.com/viniciusscampos/dfa-lib-python
 
-Upstream components:
-DfAnalyzer: https://hpcdb.github.io/armful/dfanalyzer.html
-dfa-lib-python: https://gitlab.com/viniciusscampos/dfa-lib-python
-The available dfa-lib-python license is retained in its directory.
-No new license is assigned to MLProv or to upstream components by this packaging.
-The author must select the MLProv distribution license before public publication.
-Dataset provenance and original source links are in data/*/SOURCE_DESCRIPTOR.md.
-This distribution provides source descriptions and acquisition instructions; obtain the source CSVs from their providers.
+The license for dfa-lib-python is included in dfa-lib-python/LICENSE.md.
+The upstream components retain their respective notices. This distribution
+does not specify a separate license for the original MLProv code.
 
-Included JAR: working-project binary with the configurable-port class above. Java sources and Maven
-configuration are provided; rebuilding it from scratch is a separate check.
+Study data
+  data/sources.json records the download URLs and SHA-256 digests of the
+  three reference CSV files. Each data directory contains the source
+  descriptor and extraction SQL. The providers' terms apply to the datasets.

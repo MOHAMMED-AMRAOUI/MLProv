@@ -1,9 +1,23 @@
 # MLProv
 
-Research artifact for *MLProv: Data Mart-to-Model Provenance for Clinical Machine Learning Pipelines*.
-MLProv specializes the DfAnalyzer dataflow for clinical ML experiments. Starting from a saved model, a researcher can follow the recorded training and evaluation tasks back to feature selection, dataset extraction and access to the study data mart. The three experiments use local SQLite snapshots of public datasets.
+MLProv records how a study dataset becomes a trained model. It connects the SQL extraction, data preparation, training, evaluation and saved model within one execution. The software combines a clinical ML dataflow defined in DfAnalyzer, a Python recorder and a MonetDB provenance database.
 
-## 1. Inspect the published measurements
+This repository accompanies *MLProv: Data Mart-to-Model Provenance for Clinical Machine Learning Pipelines*. It includes the implementation, three pipelines that use public datasets, and measurements from a workstation and a server.
+
+To run the examples locally, clone the repository and enter its root directory.
+
+```bash
+git clone https://github.com/MOHAMMED-AMRAOUI/MLProv.git
+cd MLProv
+```
+
+## Explore a recorded experiment
+
+**Which predictors reached the Heart Failure model?** In the [recorded query results](evidence/workstation/queries.json), open `heart_failure → queries → Q7`. The pipeline computed logarithmic forms of serum creatinine and creatinine phosphokinase and kept both original columns. Then open `Q9`. Among the eight selected predictors, serum creatinine appears in both forms. Only the original creatinine phosphokinase appears. You can follow this example directly in the JSON file. The [SQL behind Q7 and Q9](evidence/provenance_queries.sql) lets you ask the same questions of a new run.
+
+**How do I instrument a pipeline?** Compare the [ordinary Heart Failure script](Evaluation_simple/heart_failure/m0.py) with the [instrumented script](Evaluation_simple/heart_failure/m1.py). The latter creates an `MLProvRecorder` with a stable pipeline tag and records metadata at each stage. For example, the feature-engineering call records which columns were transformed, and the feature-selection call records which predictors were kept. The [dataflow specification](dfa-lib-python/dfa_lib_python/dataflow.py) defines those fields and the dependencies between stages.
+
+## 1. Inspect the paper's measurements
 
 Run this command from the repository root with Python 3. It reads two CSV files and needs only the Python standard library.
 
