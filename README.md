@@ -1,6 +1,6 @@
 # MLProv
 
-MLProv records how a study dataset becomes a trained model. It connects the SQL extraction, data preparation, training, evaluation and saved model within one execution. The software combines a clinical ML dataflow defined in DfAnalyzer, a Python recorder and a MonetDB provenance database.
+MLProv records how a study dataset becomes a trained model. It connects the SQL extraction, data preparation, training, evaluation and saved model within one execution. MLProv builds on DfAnalyzer, developed by Silva and colleagues. DfAnalyzer supplies the dataflow and task machinery. MLProv adds the clinical ML stages, their typed inputs and outputs, and a Python recorder that populates them during execution. [DfAnalyzer project](https://hpcdb.github.io/armful/dfanalyzer.html) · [Software and data credits](#software-and-data-credits)
 
 This repository accompanies *MLProv: Data Mart-to-Model Provenance for Clinical Machine Learning Pipelines*. It includes the implementation, three pipelines that use public datasets, and measurements from a workstation and a server.
 
@@ -119,4 +119,14 @@ Compare your answers with the archived [workstation](evidence/workstation/querie
 | Timing, numerical checks, SQL checks and per-campaign plotting | [Evaluation launcher](Evaluation_simple/evaluer.py) |
 | Provenance service and database initialization | [DfAnalyzer](DfAnalyzer), [empty catalog](DfAnalyzer/schema_empty.sql), [Compose configuration](compose.yaml) |
 
-See [NOTICE.txt](NOTICE.txt) for the upstream components and license information.
+## Software and data credits
+
+**DfAnalyzer.** Vítor Silva and colleagues introduced runtime dataflow analysis using provenance in *Proceedings of the VLDB Endowment* (2018) and described the DfAnalyzer software in *SoftwareX* (2020). MLProv uses the DfAnalyzer Python client, originally developed by Vinícius Campos, to submit provenance to the service. MonetDB stores the resulting records, and scikit-learn implements the estimators in the three example pipelines. [DfAnalyzer, PVLDB (2018)](https://doi.org/10.14778/3229863.3236265) · [DfAnalyzer, SoftwareX (2020)](https://doi.org/10.1016/j.softx.2020.100592) · [dfa-lib-python](https://gitlab.com/viniciusscampos/dfa-lib-python) · [MonetDB](https://www.monetdb.org/) · [scikit-learn, Pedregosa et al. (2011)](https://jmlr.org/papers/v12/pedregosa11a.html)
+
+| Study | Dataset and scientific credit | File used in MLProv |
+|---|---|---|
+| Heart Failure | Ahmad et al. reported the original cohort. Chicco and Jurman described the clinical records used for survival prediction. [Original study (2017)](https://doi.org/10.1371/journal.pone.0181001) · [Chicco and Jurman (2020)](https://doi.org/10.1186/s12911-020-1023-5) · [UCI dataset](https://doi.org/10.24432/C5Z89R) | `heart_failure_clinical_records_dataset.csv` from the [pinned TracIA use case](https://github.com/elazzouzi1080/TracIA_Usecases/blob/b21bd5ec9551eb18e68d4763d0b4f73249474b41/use_cases/data/heart_failure_clinical_records_dataset.csv). |
+| Diabetes readmission | John Clore, Krzysztof Cios, Jonathan DeShazo and Beata Strack deposited *Diabetes 130-US Hospitals for Years 1999–2008*. Strack et al. describe the readmission study. [UCI dataset (2014)](https://doi.org/10.24432/C5230J) · [Study (2014)](https://doi.org/10.1155/2014/781670) | `diabetic_data.csv`, version 1 of [brandao/diabetes on Kaggle](https://www.kaggle.com/datasets/brandao/diabetes). |
+| AMP Parkinson | The Accelerating Medicines Partnership Parkinson’s Disease (AMP PD) hosted the progression-prediction competition. Goetz et al. describe the MDS-UPDRS motor examination used as the `updrs_3` target. [AMP PD competition (2023)](https://www.kaggle.com/competitions/amp-parkinsons-disease-progression-prediction) · [MDS-UPDRS (2008)](https://doi.org/10.1002/mds.22340) | `combined.csv`, the prepared visit table from version 1 of [sowrabhm/dataset on Kaggle](https://www.kaggle.com/datasets/sowrabhm/dataset). |
+
+The [source manifest](data/sources.json) identifies the exact input files by SHA-256. See [NOTICE.txt](NOTICE.txt) for upstream software notices.
