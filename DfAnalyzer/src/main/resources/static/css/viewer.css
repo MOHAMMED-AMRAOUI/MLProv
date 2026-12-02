@@ -1,0 +1,70 @@
+:root, [data-theme="light"] {
+  --pico-font-family: "Inter", "Segoe UI", sans-serif;
+  --pico-font-size: 100%;
+  --pico-primary: #006a62;
+  --pico-primary-background: #006a62;
+  --pico-primary-hover-background: #00564f;
+  --pico-primary-border: #006a62;
+  --pico-border-radius: .5rem;
+  --ink: #152f36;
+  --muted: #506970;
+  --line: #d3e1df;
+}
+body { min-height: 100vh; background: #f3f7f6; color: var(--ink); }
+.wrap { width: min(91%, 95rem); margin-inline: auto; }
+.masthead { background: #112e34; color: white; }
+.masthead nav { min-height: 4.25rem; display: flex; align-items: stretch; gap: 1.5rem; }
+.masthead a { color: #e0eceb; text-decoration: none; }
+.brand { display: inline-flex; gap: .65rem; align-items: center; font-size: 1.22rem; font-weight: 680; letter-spacing: -.03em; }
+.brand-mark { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border: 1px solid #6be1c8; border-radius: .45rem; color: #83eed5; font: bold 1.7rem/1 monospace; }
+.nav-links, .nav-links a { display: flex; align-items: stretch; gap: 1.4rem; }
+.nav-links a { align-items: center; border-bottom: 3px solid transparent; padding-top: 3px; font-size: .9rem; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: white; border-bottom-color: #75ddc5; }
+main { padding-block: clamp(1.8rem, 4vw, 3.5rem); }
+main h1 { font-size: clamp(1.8rem, 3.4vw, 3.2rem); line-height: 1.1; color: var(--ink); letter-spacing: -.045em; overflow-wrap: anywhere; margin-bottom: 1.55rem; }
+main h2 { font-size: 1.15rem; letter-spacing: -.02em; color: var(--ink); margin: 0; }
+.back { display: inline-block; margin-bottom: .8rem; font-size: .875rem; text-decoration: none; }
+.surface { background: white; border: 1px solid var(--line); border-radius: .8rem; margin: 0; min-width: 0; box-shadow: 0 2px 6px #18342a09; }
+.panel-heading, .flow-list a { display: flex; align-items: center; gap: .8rem; }
+.panel-heading { justify-content: space-between; padding: 1.05rem 1.3rem; border-bottom: 1px solid var(--line); }
+.counter { font: .85rem/1.5 monospace; color: var(--muted); }
+.flow-list, .flow-list li { list-style: none; margin: 0; padding: 0; }
+.flow-list a { padding: 1.15rem 1.35rem; text-decoration: none; color: var(--ink); overflow-wrap: anywhere; }
+.flow-list li + li { border-top: 1px solid var(--line); }
+.flow-list a:hover, .flow-list a:focus-visible { background: #eff8f5; }
+.flow-list small { margin-left: auto; white-space: nowrap; color: var(--muted); font: .82rem/1.5 monospace; }
+.row-arrow { margin-left: .5rem; color: var(--pico-primary); font-size: 1.25rem; }
+.graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); gap: 1rem; align-items: start; }
+.graph-panel { overflow: hidden; }
+#mynetwork { width: 100%; height: clamp(24rem, 62vh, 52rem); background: radial-gradient(#cfdcdb 1px, transparent 1px) 0 0 / 18px 18px, #fbfdfc; }
+.graph-panel:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+.graph-panel:fullscreen #mynetwork { flex: 1; }
+.tools { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.tools button { width: auto; margin: 0; padding: .38rem .72rem; font-size: .83rem; }
+.inspector-body, .surface > [role="status"] { padding: 1.15rem 1.3rem; }
+.hint, [role="status"] { color: var(--muted); margin: 0; }
+.inspector label, .inspector legend { font-size: .91rem; }
+.inspector legend { font-weight: 650; }
+.att-row { display: flex; gap: .45rem; align-items: baseline; overflow-wrap: anywhere; }
+.att-row small { margin-left: auto; font-size: .7rem; color: var(--muted); }
+#saved { margin-top: .6rem; color: var(--pico-primary); }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { margin: 0; }
+.docs { display: grid; gap: 1rem; }
+.docs summary { padding: 1.15rem 1.3rem; font-weight: 650; }
+.docs details[open] summary { margin-bottom: 0; }
+.docs .table-scroll { padding: 0 1.3rem 1rem; }
+.docs code { overflow-wrap: anywhere; }
+.skip { position: absolute; left: .5rem; top: -5rem; background: white; padding: .5rem; z-index: 20; }
+.skip:focus { top: .5rem; }
+[v-cloak], [hidden] { display: none !important; }
+@media (max-width: 56rem) {
+  .graph-layout { grid-template-columns: 1fr; }
+  #mynetwork { height: min(65vh, 28rem); }
+}
+@media (max-width: 35rem) {
+  .wrap { width: 94%; }
+  .masthead nav, .nav-links { gap: .8rem; }
+  .panel-heading { flex-wrap: wrap; }
+  .flow-list a { padding-inline: .85rem; }
+}

@@ -16,21 +16,12 @@ Upstream projects
   (2017), reproduced in dfa-lib-python/LICENSE.md.
 
 Web interface and Java distribution
-  The DfAnalyzer viewer includes Metronic 4.7.5 by KeenThemes. The template
-  identifies its origin in src/main/resources/templates/layout/MainLayout.html
-  under DfAnalyzer/. The executable JAR also contains the template and its
-  assets. The publisher's standard terms restrict public source redistribution.
-  A separate permission covering this repository has not been verified.
-  https://devs.keenthemes.com/faqs
-
-  Simple Line Icons includes GraphicBurger's terms in the layout/plugins/
-  simple-line-icons/License.txt resource. They permit inclusion in applications
-  and restrict offering the resource files on their own.
-  https://graphicburger.com/license/
-
-  DfAnalyzer/WEB-NOTICES.txt reproduces notices for selected viewer libraries
-  and fonts. Other notices remain in the plugin directories and nested Java
-  archives. DfAnalyzer-1.0.jar bundles 47 dependency JARs, including MonetDB
+  The viewer uses Pico CSS 2.1.1, distributed under the MIT license.
+  The stylesheet and license are included under
+  DfAnalyzer/src/main/resources/static/css/third_party/.
+  https://github.com/picocss/pico/tree/v2.1.1
+  DfAnalyzer/WEB-NOTICES.txt lists the other viewer libraries.
+  DfAnalyzer-1.0.jar bundles 47 dependency JARs, including MonetDB
   JDBC 2.27. DfAnalyzer/JAVA-DEPENDENCIES.md lists their released versions,
   declared licenses and source references. Keep the accompanying
   license files with the software when sharing an authorized distribution.

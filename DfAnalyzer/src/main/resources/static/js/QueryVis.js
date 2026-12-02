@@ -7,7 +7,6 @@ var selections = {};
 var types = {};
        
 var dataset = new Vue({
-  el: '#dataset',
   data: {
     dataSetSelectedAtt: {}, 
     CheckedAtt: [],
@@ -21,24 +20,6 @@ var dataset = new Vue({
     origin: [],
     destination: [],
     rows: null
-  },
-  computed: {
-    QueryType: {
-      get: function() {
-        return this.qtypes;
-      },
-      set: function(newValue) {
-        this.qtypes = newValue;
-      }
-    },  
-    Conditions: {
-      get: function() {
-        return this.conditions;
-      },
-      set: function(newValue) {
-        this.conditions = newValue;
-      }
-    }
   },
   methods: {
       save: function(){     

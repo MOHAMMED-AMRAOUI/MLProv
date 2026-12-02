@@ -75,6 +75,10 @@ curl -I "$DFA_URL"
 ```
 
 For another port, change both the Java `-Dmlprov.port` and `DFA_URL`.
+Open [the viewer](http://localhost:22000/dfview) in a browser on the same machine.
+After the first instrumented run, select its dataflow, then click a dataset
+in the graph or choose it from the dataset menu. **Fit graph** restores
+the overview. The nodes represent the declared datasets for the dataflow.
 No old restore/start scripts are included. The launcher never starts, stops,
 resets or deletes a database/service.
 

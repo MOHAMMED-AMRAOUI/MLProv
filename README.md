@@ -15,6 +15,10 @@ cd MLProv
 
 ## Explore a recorded experiment
 
+The DfAnalyzer viewer shows the datasets and transformations declared for a dataflow. Select a dataset to inspect its attributes. In the example below, `oevaluationmetrics` connects model evaluation to model saving, and `metric_value` is a numeric attribute. The [native guide](NATIVE.md#3-start-dfanalyzer) gives the viewer address.
+
+![DfAnalyzer graph for the Heart Failure dataflow with the evaluation metrics dataset selected](evidence/dataflow-viewer.png)
+
 **Which predictors reached the Heart Failure model?** In the [recorded query results](evidence/workstation/queries.json), open `heart_failure → queries → Q7`. The pipeline computed logarithmic forms of serum creatinine and creatinine phosphokinase and kept both original columns. Then open `Q9`. Among the eight selected predictors, serum creatinine appears in both forms. Only the original creatinine phosphokinase appears. You can follow this example directly in the JSON file. The [SQL behind Q7 and Q9](evidence/provenance_queries.sql) lets you ask the same questions of a new run.
 
 **How do I instrument a pipeline?** Compare the [ordinary Heart Failure script](Evaluation_simple/heart_failure/m0.py) with the [instrumented script](Evaluation_simple/heart_failure/m1.py). The latter creates an `MLProvRecorder` with a stable pipeline tag and records metadata at each stage. For example, the feature-engineering call records which columns were transformed, and the feature-selection call records which predictors were kept. The [dataflow specification](dfa-lib-python/dfa_lib_python/dataflow.py) defines those fields and the dependencies between stages.
@@ -133,4 +137,4 @@ Compare your answers with the archived [workstation](evidence/workstation/querie
 
 The [source manifest](data/sources.json) identifies the exact input files by SHA-256. UCI distributes Heart Failure and Diabetes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The uploader of the prepared AMP table also lists CC BY 4.0. The original AMP data are subject to the [competition rules](https://www.kaggle.com/competitions/amp-parkinsons-disease-progression-prediction/rules). A Docker image built after data preparation includes the local data files. Check permission for the original AMP observations before sharing an image that contains them.
 
-The [DfAnalyzer MIT notice](DfAnalyzer/LICENSE-DfAnalyzer.txt) and the [Python client BSD notice](dfa-lib-python/LICENSE.md) accompany their respective code. The bundled viewer includes the commercial Metronic 4.7.5 theme in both source and JAR form. Its standard terms restrict public redistribution of the theme sources. See the [publisher's terms](https://devs.keenthemes.com/faqs) and the [component notices](NOTICE.txt).
+The [DfAnalyzer MIT notice](DfAnalyzer/LICENSE-DfAnalyzer.txt) and the [Python client BSD notice](dfa-lib-python/LICENSE.md) accompany their respective code. The viewer uses [Pico CSS 2.1.1](https://github.com/picocss/pico/tree/v2.1.1) under the [MIT license](DfAnalyzer/src/main/resources/static/css/third_party/PICO-LICENSE.txt). Its assets are served locally with DfAnalyzer. See the [component notices](NOTICE.txt).
